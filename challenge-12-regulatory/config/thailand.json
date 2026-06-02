@@ -1,0 +1,59 @@
+{
+  "country": "Thailand",
+  "version": "1.2.0",
+  "rules": [
+    {
+      "rule_id": "TH-DOC-001",
+      "rule_type": "document_requirement",
+      "description": "Required documents by claim type",
+      "parameters": {
+        "OUTPATIENT": ["medical_receipt"],
+        "INPATIENT": ["medical_receipt", "discharge_summary"],
+        "DENTAL": ["medical_receipt"],
+        "MATERNITY": ["medical_receipt", "discharge_summary"]
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "TH-SLA-001",
+      "rule_type": "sla_check",
+      "description": "Maximum processing time in business days",
+      "parameters": {
+        "OUTPATIENT": 15,
+        "INPATIENT": 30,
+        "DENTAL": 15,
+        "MATERNITY": 30
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "TH-WP-001",
+      "rule_type": "waiting_period",
+      "description": "Waiting period in days before coverage begins",
+      "parameters": {
+        "general": 30,
+        "pre_existing": 120
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "TH-DM-001",
+      "rule_type": "data_masking",
+      "description": "Data masking rules for reports",
+      "parameters": {
+        "national_id": { "show_last": 4, "mask_char": "*" }
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "TH-CM-001",
+      "rule_type": "coverage_mandate",
+      "description": "Emergency treatment must be covered regardless of network",
+      "parameters": {
+        "emergency_coverage": "always_covered",
+        "network_restriction": "waived_for_emergency"
+      },
+      "effective_date": "2024-01-01"
+    }
+  ]
+}

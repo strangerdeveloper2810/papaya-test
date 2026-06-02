@@ -1,0 +1,60 @@
+{
+  "country": "Hong Kong",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "rule_id": "HK-DOC-001",
+      "rule_type": "document_requirement",
+      "description": "Required documents by claim type",
+      "parameters": {
+        "OUTPATIENT": ["medical_receipt"],
+        "INPATIENT": ["medical_receipt", "discharge_summary"],
+        "DENTAL": ["medical_receipt"],
+        "MATERNITY": ["medical_receipt", "discharge_summary"],
+        "SPECIALIST": ["medical_receipt", "referral_letter"]
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "HK-SLA-001",
+      "rule_type": "sla_check",
+      "description": "Maximum processing time in business days",
+      "parameters": {
+        "OUTPATIENT": 20,
+        "INPATIENT": 20,
+        "DENTAL": 20,
+        "MATERNITY": 20,
+        "SPECIALIST": 20
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "HK-WP-001",
+      "rule_type": "waiting_period",
+      "description": "Waiting period in days before coverage begins",
+      "parameters": {
+        "general": 60,
+        "pre_existing": 180
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "HK-DM-001",
+      "rule_type": "data_masking",
+      "description": "Data masking rules for reports",
+      "parameters": {
+        "hkid": { "show_first_letter": true, "show_last_digit": true }
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "HK-CM-001",
+      "rule_type": "coverage_mandate",
+      "description": "Mental health must be covered at the same level as physical health",
+      "parameters": {
+        "mental_health_parity": true
+      },
+      "effective_date": "2024-01-01"
+    }
+  ]
+}

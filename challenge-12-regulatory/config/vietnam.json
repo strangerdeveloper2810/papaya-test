@@ -1,0 +1,58 @@
+{
+  "country": "Vietnam",
+  "version": "1.1.0",
+  "rules": [
+    {
+      "rule_id": "VN-DOC-001",
+      "rule_type": "document_requirement",
+      "description": "Required documents by claim type",
+      "parameters": {
+        "OUTPATIENT": ["medical_receipt", "id_card_copy"],
+        "INPATIENT": ["medical_receipt", "hospital_certificate", "id_card_copy"],
+        "DENTAL": ["medical_receipt", "id_card_copy"],
+        "MATERNITY": ["medical_receipt", "hospital_certificate", "id_card_copy"]
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "VN-SLA-001",
+      "rule_type": "sla_check",
+      "description": "Maximum processing time in business days",
+      "parameters": {
+        "OUTPATIENT": 10,
+        "INPATIENT": 10,
+        "DENTAL": 10,
+        "MATERNITY": 10
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "VN-WP-001",
+      "rule_type": "waiting_period",
+      "description": "Waiting period in days before coverage begins",
+      "parameters": {
+        "general": 30,
+        "pre_existing": 365
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "VN-DM-001",
+      "rule_type": "data_masking",
+      "description": "Data masking rules for reports",
+      "parameters": {
+        "full_name": { "show_first_initial": true, "show_last_initial": true }
+      },
+      "effective_date": "2024-01-01"
+    },
+    {
+      "rule_id": "VN-CM-001",
+      "rule_type": "coverage_mandate",
+      "description": "Maternity must be covered for policies active > 12 months",
+      "parameters": {
+        "maternity_coverage": "required_after_12_months"
+      },
+      "effective_date": "2024-01-01"
+    }
+  ]
+}
